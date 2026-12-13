@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Universe &amp; Beyond — Aiza</title>
+  <style>
+    :root {
+      --bg: #100d19;
+      --panel: #1a1526;
+      --panel2: #211a30;
+      --ink: #f5efff;
+      --muted: #bdb2ce;
+      --accent: #c5a4ff;
+      --accent2: #f0b8d5;
+      --line: #3b2e50;
+      --gold: #f5d69b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .25;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 77% 32%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 42% 76%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 89% 83%, #d9c5ff 50%, transparent 60%);
+      background-size: 230px 230px, 310px 310px, 270px 270px, 390px 390px;
+      z-index: -1;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #fff; text-decoration: underline; }
+    .wrap { width: min(1100px, 91%); margin: auto; }
+    header {
+      padding: 76px 0 58px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 75% 15%, #49305f77, transparent 45%),
+        radial-gradient(ellipse at 12% 90%, #38244c66, transparent 42%);
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 8vw, 6.3rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      font-weight: 500;
+      margin: 18px 0;
+    }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 660px; color: var(--muted); font-size: 1.08rem; }
+    .meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      color: #d9cde8;
+      font-size: .82rem;
+    }
+    nav {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    nav a {
+      font-size: .88rem;
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 20px;
+    }
+    nav a:hover { background: var(--panel2); text-decoration: none; color: white; }
+    section { padding: 58px 0; border-bottom: 1px solid var(--line); }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      color: var(--accent2);
+      font-size: .75rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h2 {
+      font: 500 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif;
+      margin: 7px 0 0;
+    }
+    .sub { color: var(--muted); max-width: 610px; margin: 10px 0 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(145deg, var(--panel2), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: #8f70b5; }
+    .card img {
+      width: 100%;
+      height: 178px;
+      object-fit: cover;
+      display: block;
+      background: #30233f;
+    }
+    .card-body { padding: 18px; }
+    .card h3 { font: 500 1.35rem Georgia, serif; margin: 0 0 8px; }
+    .card p { color: var(--muted); font-size: .93rem; margin: 0 0 12px; }
+    .tag {
+      font-size: .72rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .feature {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .feature img { width: 100%; height: 300px; object-fit: cover; border-radius: 15px; }
+    .feature h3 { font: 500 2rem Georgia, serif; margin: 8px 0; }
+    .feature p { color: var(--muted); }
+    .fact {
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      background: #241b34;
+      border-radius: 0 12px 12px 0;
+      color: #e6d9f5;
+      margin: 18px 0;
+    }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info {
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+    .info h3 { font: 500 1.45rem Georgia, serif; margin: 0 0 8px; }
+    .info p { color: var(--muted); margin: 0; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .media-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 16px;
+    }
+    .media-box h3 { font: 500 1.35rem Georgia, serif; margin: 0 0 10px; }
+    button {
+      background: var(--accent);
+      color: #1b1128;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #e0ceff; }
+    .quiz {
+      background: linear-gradient(140deg, #2a203a, #191323);
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-radius: 18px;
+    }
+    .quiz p { color: var(--muted); }
+    .answers { display: flex; gap: 10px; flex-wrap: wrap; }
+    .result { min-height: 28px; color: var(--gold); margin-top: 12px; }
+    footer {
+      text-align: center;
+      padding: 34px 0 45px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    footer strong { color: var(--accent2); font-weight: 600; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .feature, .two, .media-grid { grid-template-columns: 1fr; }
+      .feature img { height: 220px; }
+      .section-top { display: block; }
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: 1fr; }
+      header { padding: 55px 0 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">A little corner of the cosmos</div>
+      <h1>The Universe <span>&amp; Beyond</span></h1>
+      <p class="intro">Space is huge, strange, and full of things we are still trying to understand. Come explore the places we have visited, the worlds we have only glimpsed, and the questions that keep scientists looking up.</p>
+      <div class="meta">
+        <span class="pill">✦ Explore at your own pace</span>
+        <span class="pill">Planets · Stars · Deep space</span>
+        <span class="pill">Made for curious minds</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav aria-label="Page sections">
+      <a href="#start">Start here</a>
+      <a href="#planets">Planets</a>
+      <a href="#deep-space">Deep space</a>
+      <a href="#stars">Stars</a>
+      <a href="#missions">Space missions</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#watch">Watch</a>
+      <a href="#quiz">Quick quiz</a>
+      <a href="#sources">Sources</a>
+    </nav>
+
+    <section id="start">
+      <div class="section-top">
+        <div>
+          <div class="kicker">01 / Start here</div>
+          <h2>So, how big is space?</h2>
+          <p class="sub">A quick introduction before we travel any farther.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Colourful nebula and stars in deep space" onerror="this.style.display='none'">
+        <div>
+          <span class="tag">A universe of possibilities</span>
+          <h3>More than we can imagine</h3>
+          <p>The universe contains galaxies, stars, planets, clouds of gas and dust, and much more. Earth is part of the Solar System, which sits inside the Milky Way galaxy. And the Milky Way is only one galaxy among an enormous number.</p>
+          <p>When we look far into space, we also look back in time. Light takes time to travel, so the light from a distant star may have started its journey long before it reached us.</p>
+          <div class="fact">The observable universe is about 93 billion light-years across. A light-year is a measure of distance: how far light travels in one year.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planets">
+      <div class="section-top">
+        <div>
+          <div class="kicker">02 / Our neighbourhood</div>
+          <h2>Meet the planets</h2>
+          <p class="sub">Eight planets orbit our Sun. Each one has its own personality, from scorching Mercury to distant, windy Neptune.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mercury-like rocky planet"><div class="card-body"><span class="tag">Rocky planet</span><h3>Mercury</h3><p>The smallest planet and the closest to the Sun. Its surface has lots of craters, and temperatures swing dramatically.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Venus glowing in space"><div class="card-body"><span class="tag">Rocky planet</span><h3>Venus</h3><p>Venus is wrapped in thick clouds. Its powerful greenhouse effect makes it the hottest planet in our Solar System.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Earth seen from space"><div class="card-body"><span class="tag">Our home</span><h3>Earth</h3><p>So far, Earth is the only world we know for certain has life. Liquid water covers most of its surface.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1630839437035-dac17da580d0?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mars, the red planet"><div class="card-body"><span class="tag">Rocky planet</span><h3>Mars</h3><p>The red planet has giant volcanoes, ancient river-shaped landscapes, and robotic explorers studying its past.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1630839437035-dac17da580d0?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Jupiter in space"><div class="card-body"><span class="tag">Gas giant</span><h3>Jupiter</h3><p>The biggest planet. Its famous Great Red Spot is a huge storm that has been observed for centuries.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1614732484003-ef9881555dc3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Saturn and its rings"><div class="card-body"><span class="tag">Gas giant</span><h3>Saturn</h3><p>Saturn's rings are made mostly of pieces of ice and rock. The planet itself is less dense than water.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Uranus in space"><div class="card-body"><span class="tag">Ice giant</span><h3>Uranus</h3><p>This pale blue-green world rotates on its side, giving it some very unusual seasons.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Neptune in a star field"><div class="card-body"><span class="tag">Ice giant</span><h3>Neptune</h3><p>Dark, cold and incredibly windy, Neptune is the farthest planet from the Sun.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Distant dwarf planet concept"><div class="card-body"><span class="tag">Dwarf planet</span><h3>Pluto</h3><p>Pluto is smaller than Earth's Moon and lives in the Kuiper Belt. It is a dwarf planet, not one of the eight major planets.</p></div></article>
+      </div>
+    </section>
+
+    <section id="deep-space">
+      <div class="section-top">
+        <div>
+          <div class="kicker">03 / Beyond the planets</div>
+          <h2>Deep-space mysteries</h2>
+          <p class="sub">Some of the most fascinating things in space are also the hardest to understand.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Spiral galaxy"><div class="card-body"><span class="tag">Galaxies</span><h3>Island universes</h3><p>Galaxies are enormous collections of stars, gas, dust and dark matter held together by gravity. They come in different shapes and sizes.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Glowing nebula"><div class="card-body"><span class="tag">Nebulae</span><h3>Cosmic clouds</h3><p>Nebulae are vast clouds of gas and dust. Some are places where new stars are born; others are the remains of stars that have changed or died.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Black hole artistic depiction"><div class="card-body"><span class="tag">Black holes</span><h3>Gravity's extreme</h3><p>A black hole is a region where gravity is so strong that nothing, not even light, can escape once it crosses the event horizon.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Bright stars in a night sky"><div class="card-body"><span class="tag">Exoplanets</span><h3>Worlds around other stars</h3><p>Exoplanets orbit stars beyond our Sun. Thousands have been confirmed, including rocky worlds and giant planets unlike anything nearby.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Colourful cosmic background"><div class="card-body"><span class="tag">Dark matter</span><h3>The invisible puzzle</h3><p>We cannot see dark matter directly, but its gravitational effects help explain how galaxies move and how large structures formed.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Stars scattered across space"><div class="card-body"><span class="tag">Dark energy</span><h3>An expanding universe</h3><p>Observations show that the universe's expansion is speeding up. Scientists use the name dark energy for whatever is driving that acceleration.</p></div></article>
+      </div>
+    </section>
+
+    <section id="stars">
+      <div class="section-top">
+        <div>
+          <div class="kicker">04 / Stellar life</div>
+          <h2>How stars live and change</h2>
+          <p class="sub">Stars are not permanent lights in the sky. They form, shine for millions or billions of years, and eventually change.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="info"><h3>Where stars begin</h3><p>Stars form inside cold, dense regions of gas and dust. Gravity pulls material together until the centre becomes hot enough for nuclear fusion to begin. That is when a star starts producing its own energy.</p></div>
+        <div class="info"><h3>When stars grow older</h3><p>A star's future depends largely on its mass. Some stars swell into red giants and leave behind white dwarfs. Much more massive stars can end in powerful explosions and leave neutron stars or black holes.</p></div>
+        <div class="info"><h3>Our Sun is a star</h3><p>The Sun may look special because it is close to us, but it is one star among many in the Milky Way. Its energy makes life on Earth possible.</p></div>
+        <div class="info"><h3>Constellations</h3><p>Constellations are patterns people have imagined by connecting stars in the night sky. The stars in a pattern can be very far apart from one another in space.</p></div>
+      </div>
+    </section>
+
+    <section id="missions">
+      <div class="section-top">
+        <div>
+          <div class="kicker">05 / Humans in space</div>
+          <h2>Exploring beyond Earth</h2>
+          <p class="sub">Space exploration is a team effort: scientists, engineers, astronauts and mission controllers all help us learn more.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Earth from orbit"><div class="card-body"><span class="tag">Living in orbit</span><h3>International Space Station</h3><p>The ISS is a research laboratory in orbit where crews study how people, plants and materials behave in microgravity.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Earth from space"><div class="card-body"><span class="tag">Robotic explorers</span><h3>Mars rovers</h3><p>Robotic rovers explore Mars, study rocks and weather, and search for clues about the planet's ancient environments.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Rocket launching into the sky"><div class="card-body"><span class="tag">Big journeys</span><h3>Moon missions</h3><p>Past and future lunar missions help researchers understand the Moon and prepare for longer journeys into space.</p></div></article>
+      </div>
+      <div class="fact">Spacecraft do not just take beautiful pictures. They collect measurements that help scientists test ideas about how the universe works.</div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-top">
+        <div>
+          <div class="kicker">06 / A few views</div>
+          <h2>Space gallery</h2>
+          <p class="sub">A small collection of cosmic scenes. Select an image to open its source.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://images.nasa.gov/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Nebula with bright clouds"><div class="card-body"><h3>Stellar nurseries</h3><p>Where stars can begin.</p></div></a>
+        <a class="card" href="https://images.nasa.gov/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Spiral galaxy in deep space"><div class="card-body"><h3>Faraway galaxies</h3><p>Islands of stars across space.</p></div></a>
+        <a class="card" href="https://images.nasa.gov/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Earth from orbit"><div class="card-body"><h3>Our blue home</h3><p>Earth, seen from above.</p></div></a>
+      </div>
+    </section>
+
+    <section id="watch">
+      <div class="section-top">
+        <div>
+          <div class="kicker">07 / Watch and listen</div>
+          <h2>Take a little space break</h2>
+          <p class="sub">Explore official science videos and listen to the sounds of space missions.</p>
+        </div>
+      </div>
+      <div class="media-grid">
+        <div class="media-box"><h3>NASA video library</h3><p class="sub">Open NASA's video collection for launches, mission updates and discoveries.</p><p><a href="https://www.nasa.gov/nasa-tv/" target="_blank" rel="noopener">Visit NASA+ and NASA TV ↗</a></p></div>
+        <div class="media-box"><h3>Sounds from space</h3><p class="sub">Space is mostly silent because sound needs a material to travel through. NASA shares recordings and sonifications made from spacecraft data.</p><p><a href="https://science.nasa.gov/mission/sounds-from-space/" target="_blank" rel="noopener">Explore NASA's space sounds ↗</a></p></div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-top">
+        <div>
+          <div class="kicker">08 / Just for fun</div>
+          <h2>Quick space quiz</h2>
+          <p class="sub">See what stuck. No pressure — curiosity is the point.</p>
+        </div>
+      </div>
+      <div class="quiz">
+        <strong>Which planet is known for its prominent ring system?</strong>
+        <p>Choose your answer:</p>
+        <div class="answers">
+          <button onclick="answer(false)">Mars</button>
+          <button onclick="answer(true)">Saturn</button>
+          <button onclick="answer(false)">Mercury</button>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-top">
+        <div>
+          <div class="kicker">09 / Keep exploring</div>
+          <h2>Good places to learn more</h2>
+          <p class="sub">These science organisations are useful when you want to go beyond this page.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="info"><h3><a href="https://science.nasa.gov/" target="_blank" rel="noopener">NASA Science ↗</a></h3><p>Planet facts, missions, images and explanations from NASA.</p></div>
+        <div class="info"><h3><a href="https://www.esa.int/" target="_blank" rel="noopener">European Space Agency ↗</a></h3><p>Space science, Earth observation and mission news.</p></div>
+        <div class="info"><h3><a href="https://webbtelescope.org/" target="_blank" rel="noopener">James Webb Space Telescope ↗</a></h3><p>Images and discoveries from one of the world's most powerful space telescopes.</p></div>
+        <div class="info"><h3><a href="https://solarsystem.nasa.gov/" target="_blank" rel="noopener">NASA Solar System Exploration ↗</a></h3><p>Explore planets, moons, asteroids and comets in our Solar System.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Keep asking questions. The universe has plenty left to teach us.</p>
+      <p><strong>Made by Aiza · 8N</strong></p>
+    </footer>
+  </div>
+
+  <script>
+    function answer(correct) {
+      const result = document.getElementById('result');
+      result.textContent = correct
+        ? 'That’s right! Saturn is famous for its beautiful rings. ✦'
+        : 'Not quite — it’s Saturn. Have another look around the planets section!';
+    }
+  </script>
+</body>
+</html>
